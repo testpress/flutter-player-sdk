@@ -1,3 +1,12 @@
+## 2.2.44
+
+- Upgraded `TPStreamsAndroidPlayer` to 1.2.23 on Android:
+  - Fixed an issue where rotating to landscape using Android's rotation button while auto-rotate is off did not enter fullscreen.
+  - Surfaced Widevine CDM initialization failures in the player error overlay.
+  - Resumed DRM playback after the host app refreshes an expired access token.
+- Upgraded `TPStreamsSDK` to 1.2.48 on iOS:
+  - Fixed offline playback becoming stuck in an endless buffering state after an expired license is renewed while the video is open.
+
 ## 2.2.43
 
 - Upgraded `TPStreamsSDK` to 1.2.47 on iOS:
