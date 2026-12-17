@@ -1,6 +1,7 @@
 package com.tpstreams.tpstreams_player_sdk
 
 import android.app.Activity
+import android.os.Build
 import androidx.annotation.NonNull
 import androidx.fragment.app.FragmentActivity
 import com.tpstreams.player.TPStreamsSDK
@@ -48,9 +49,16 @@ class TpstreamsPlayerSdkPlugin: FlutterPlugin, ActivityAware, NativeSDKApi {
           null
         } else {
           val mediaDrm = android.media.MediaDrm(widevineUuid)
-          val level = mediaDrm.getPropertyString("securityLevel")
-          mediaDrm.close()
-          level
+          try {
+            mediaDrm.getPropertyString("securityLevel")
+          } finally {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+              mediaDrm.close()
+            } else {
+              @Suppress("DEPRECATION")
+              mediaDrm.release()
+            }
+          }
         }
       } catch (e: Exception) {
         null
