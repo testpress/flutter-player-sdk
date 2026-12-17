@@ -1,3 +1,10 @@
+## 2.2.45
+
+- Upgraded `TPStreamsAndroidPlayer` to 1.2.24 on Android:
+  - Restored normal playback pause and resume when switching apps after a failed fullscreen transition.
+  - Fixed DRM license failures during playback and downloads for Testpress courses that allow Android access but block web access.
+  - Kept Media3 exception names readable in error reports from minified apps.
+
 ## 2.2.44
 
 - Upgraded `TPStreamsAndroidPlayer` to 1.2.23 on Android:
