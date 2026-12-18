@@ -5,8 +5,8 @@ homepage: https://tpstreams.com/
 documentation: https://developer.tpstreams.com/
 
 environment:
-  sdk: ">=3.0.6 <4.0.0"
-  flutter: ">=3.3.0"
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
