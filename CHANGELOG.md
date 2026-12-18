@@ -1,3 +1,21 @@
+## 3.0.0
+
+### Breaking Changes
+
+- Requires Flutter 3.44.0 and Dart 3.12.0 or later.
+
+### Android
+
+- Upgraded `TPStreamsAndroidPlayer` to 1.3.0. Added playback for Manifest Shield–protected DASH streams and support for downloading and resuming downloads of protected content. Playback falls back to the standard stream when Manifest Shield is disabled for the asset.
+- Fixed error reporting when Widevine L1 blocks DRM playback through `TextureView`. The player now notifies the host app's error listeners.
+- Fixed Widevine security-level detection on Android API 21–27 and ensured the plugin releases `MediaDrm` if reading the security level fails.
+
+### Android build compatibility
+
+- The plugin uses the host app's Android Gradle Plugin (AGP) and compiles against Android API 35. The native player AAR requires host apps to compile against API 35 or later.
+- Updated the Kotlin compiler configuration for AGP 9. On Flutter 3.44, AGP 9 builds use the legacy Kotlin fallback with `android.builtInKotlin=false` and `android.newDsl=false`. Enabling built-in Kotlin requires Flutter 3.47 or later and AGP 9 or later.
+- Updated the Android example to AGP 9.0.1, Gradle 9.1.0, and compile SDK 36.
+
 ## 2.2.45
 
 - Upgraded `TPStreamsAndroidPlayer` to 1.2.24 on Android:
