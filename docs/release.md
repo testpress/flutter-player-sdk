@@ -8,13 +8,13 @@ Internal guide for releasing `tpstreams_player_sdk` to **pub.dev** and creating 
 
 Releases are automated via GitHub Actions on the `main` branch:
 
-* **[publish.yml](.github/workflows/publish.yml)** (*Publish to pub.dev*):
+* **[publish.yml](https://github.com/testpress/flutter-player-sdk/blob/main/.github/workflows/publish.yml)** (*Publish to pub.dev*):
   * Triggers on push to `main` modifying `pubspec.yaml` or `CHANGELOG.md` (or manual `workflow_dispatch`).
   * Reads `VERSION` from `pubspec.yaml`.
   * Runs `dart pub publish --force` using the repository secret `PUB_CREDENTIALS`.
   * Creates and pushes the annotated Git tag (e.g. `2.2.37`).
 
-* **[release.yml](.github/workflows/release.yml)** (*Create GitHub Release*):
+* **[release.yml](https://github.com/testpress/flutter-player-sdk/blob/main/.github/workflows/release.yml)** (*Create GitHub Release*):
   * Triggers automatically once `Publish to pub.dev` completes successfully (or manual `workflow_dispatch`).
   * Extracts release notes matching `## <VERSION>` from `CHANGELOG.md`.
   * Publishes a GitHub Release under that Git tag with the extracted notes.
