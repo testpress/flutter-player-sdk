@@ -1,3 +1,10 @@
+## 3.0.1
+
+### Android
+
+- Upgraded `TPStreamsAndroidPlayer` to 1.3.1.
+  - Restored the download quality picker when no resolution is specified.
+
 ## 3.0.0
 
 ### Breaking Changes
