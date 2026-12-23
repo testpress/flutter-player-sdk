@@ -1,3 +1,11 @@
+## 3.0.3
+
+- Expanded `ImageWatermarkConfig` support across Android and iOS:
+  - Added `ImageWatermarkConfig.asset(...)` and `ImageWatermarkConfig.bytes(...)` constructors for bundled Flutter assets and encoded image bytes (including offline playback).
+  - Added `showWhenControlsVisible`, `cornerRadius`, and playback-aware `animation` (`WatermarkAnimation`) options.
+- Upgraded `TPStreamsAndroidPlayer` to 1.3.3 on Android (adds local asset/bytes watermark sources, bitmap caching, corner radius, playback-aware animations, and animated GIF support on Android 9+).
+- Upgraded `iOSPlayerSDK` (`TPStreamsSDK`) to 1.2.49 on iOS (adds `.asset`/`.bytes` watermark sources, image caching, corner radius, playback-aware animations, and animated GIF support).
+
 ## 3.0.2
 
 ### Android
