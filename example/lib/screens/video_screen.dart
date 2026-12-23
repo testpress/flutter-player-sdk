@@ -71,13 +71,18 @@ class _VideoScreenState extends State<VideoScreen> {
                       duration: 3000,
                     ),
                   ),
-                  ImageWatermarkConfig(
-                    imageUrl: "https://avatars.githubusercontent.com/u/10137",
+                  ImageWatermarkConfig.asset(
+                    "assets/sample-watermark.png",
                     width: 50,
                     height: 50,
-                    x: 100, 
-                    y: 100,
+                    y: 80,
                     opacity: 0.9,
+                    showWhenControlsVisible: true,
+                    cornerRadius: 8,
+                    animation: WatermarkAnimation(
+                      type: WatermarkAnimationType.random,
+                      duration: 4000,
+                    ),
                   ),
                 ]);
                 _controller.onBeforeFullScreenEnter = () {

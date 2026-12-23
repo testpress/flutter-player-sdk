@@ -4,7 +4,10 @@ import TPStreamsSDK
 
 public class TpstreamsPlayerSdkPlugin: NSObject, FlutterPlugin, NativeSDKApi {
   public static func register(with registrar: FlutterPluginRegistrar) {
-    registrar.register(PlayerViewFactory(messenger: registrar.messenger()), withId: "tpstreams_player_sdk/player_view") 
+    registrar.register(
+      PlayerViewFactory(messenger: registrar.messenger(), registrar: registrar),
+      withId: "tpstreams_player_sdk/player_view"
+    )
     let instance = TpstreamsPlayerSdkPlugin()
     NativeSDKApiSetup.setUp(binaryMessenger: registrar.messenger(), api: instance)
     

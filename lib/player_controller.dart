@@ -154,13 +154,18 @@ class TPStreamsPlayerController extends ValueNotifier<TPStreamsPlayerValue> impl
   ///   - `opacity`: 0.0 (invisible) to 1.0 (fully opaque) (default: 0.3).
   ///   - `animation`: Optional animation (e.g., [WatermarkAnimation] with
   ///     [WatermarkAnimationType.pingPong] or [WatermarkAnimationType.random]).
-  /// - [ImageWatermarkConfig]:
-  ///   - `imageUrl`: HTTPS URL of the watermark image (required).
+  /// - [ImageWatermarkConfig] (or `.asset(...)` / `.bytes(...)`):
+  ///   - `imageUrl`: HTTPS URL of the watermark image (when using default constructor).
+  ///   - `assetPath`: Bundled Flutter asset path (when using `ImageWatermarkConfig.asset`).
+  ///   - `bytes`: Encoded image bytes (when using `ImageWatermarkConfig.bytes`).
   ///   - `width`: Width in logical pixels / dp (default: 48).
   ///   - `height`: Height in logical pixels / dp (default: 48).
   ///   - `x`: Horizontal position as 0–100 percent (default: 92).
   ///   - `y`: Vertical position as 0–100 percent (default: 88).
   ///   - `opacity`: 0.0 (invisible) to 1.0 (fully opaque) (default: 1.0).
+  ///   - `showWhenControlsVisible`: Keeps the watermark visible while player controls are shown (default: false).
+  ///   - `cornerRadius`: Corner radius in logical pixels / dp (default: 0.0).
+  ///   - `animation`: Optional playback-aware animation ([WatermarkAnimation]).
   Future<void> setWatermarks(List<BaseWatermarkConfig> configs) =>
       _nativeApi.setWatermarks(configs.map((c) => c.toPigeon()).toList());
 

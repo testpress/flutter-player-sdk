@@ -100,15 +100,24 @@ class FlutterTextWatermarkConfig {
 
 class FlutterImageWatermarkConfig {
   FlutterImageWatermarkConfig({
-    required this.imageUrl,
+    this.imageUrl = '',
+    this.assetPath,
+    this.bytes,
     this.width = 48,
     this.height = 48,
     this.x = 92,
     this.y = 88,
     this.opacity = 1.0,
+    this.showWhenControlsVisible = false,
+    this.cornerRadius = 0.0,
+    this.animation,
   });
 
   String imageUrl;
+
+  String? assetPath;
+
+  Uint8List? bytes;
 
   int width;
 
@@ -120,14 +129,25 @@ class FlutterImageWatermarkConfig {
 
   double opacity;
 
+  bool showWhenControlsVisible;
+
+  double cornerRadius;
+
+  FlutterWatermarkAnimation? animation;
+
   Object encode() {
     return <Object?>[
       imageUrl,
+      assetPath,
+      bytes,
       width,
       height,
       x,
       y,
       opacity,
+      showWhenControlsVisible,
+      cornerRadius,
+      animation,
     ];
   }
 
@@ -135,11 +155,16 @@ class FlutterImageWatermarkConfig {
     result as List<Object?>;
     return FlutterImageWatermarkConfig(
       imageUrl: result[0]! as String,
-      width: result[1]! as int,
-      height: result[2]! as int,
-      x: result[3]! as int,
-      y: result[4]! as int,
-      opacity: result[5]! as double,
+      assetPath: result[1] as String?,
+      bytes: result[2] as Uint8List?,
+      width: result[3]! as int,
+      height: result[4]! as int,
+      x: result[5]! as int,
+      y: result[6]! as int,
+      opacity: result[7]! as double,
+      showWhenControlsVisible: result[8]! as bool,
+      cornerRadius: result[9]! as double,
+      animation: result[10] as FlutterWatermarkAnimation?,
     );
   }
 }

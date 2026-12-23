@@ -54,20 +54,30 @@ class FlutterTextWatermarkConfig {
 
 class FlutterImageWatermarkConfig {
   FlutterImageWatermarkConfig({
-    required this.imageUrl,
+    this.imageUrl = '',
+    this.assetPath,
+    this.bytes,
     this.width = 48,
     this.height = 48,
     this.x = 92,
     this.y = 88,
     this.opacity = 1.0,
+    this.showWhenControlsVisible = false,
+    this.cornerRadius = 0.0,
+    this.animation,
   });
 
   final String imageUrl;
+  final String? assetPath;
+  final Uint8List? bytes;
   final int width;
   final int height;
   final int x;
   final int y;
   final double opacity;
+  final bool showWhenControlsVisible;
+  final double cornerRadius;
+  final FlutterWatermarkAnimation? animation;
 }
 
 class FlutterBaseWatermarkConfig {

@@ -94,7 +94,7 @@ class TpstreamsPlayerSdkPlugin: FlutterPlugin, ActivityAware, NativeSDKApi {
     if (!isPlayerViewFactoryRegistered) {
       flutterPluginBinding.platformViewRegistry.registerViewFactory(
         "tpstreams_player_sdk/player_view",
-        PlayerViewFactory(flutterPluginBinding.binaryMessenger, activity)
+        PlayerViewFactory(flutterPluginBinding.binaryMessenger, activity, flutterPluginBinding.flutterAssets)
       )
       isPlayerViewFactoryRegistered = true
     }
