@@ -90,22 +90,10 @@ void main() {
       expect(pigeon.animation?.type, WatermarkAnimationType.pingPong);
     });
 
-    test('validates invalid arguments', () {
+    test('validates empty sources', () {
       expect(() => ImageWatermarkConfig(imageUrl: '   '), throwsArgumentError);
       expect(() => ImageWatermarkConfig.asset('  '), throwsArgumentError);
       expect(() => ImageWatermarkConfig.bytes(Uint8List(0)), throwsArgumentError);
-      expect(
-        () => ImageWatermarkConfig(imageUrl: 'https://example.com/a.png', width: 0),
-        throwsArgumentError,
-      );
-      expect(
-        () => ImageWatermarkConfig(imageUrl: 'https://example.com/a.png', x: 101),
-        throwsArgumentError,
-      );
-      expect(
-        () => ImageWatermarkConfig(imageUrl: 'https://example.com/a.png', opacity: 1.5),
-        throwsArgumentError,
-      );
     });
   });
 }

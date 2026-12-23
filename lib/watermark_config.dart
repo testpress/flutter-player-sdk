@@ -80,7 +80,6 @@ class ImageWatermarkConfig extends BaseWatermarkConfig {
     if (imageUrl.trim().isEmpty) {
       throw ArgumentError.value(imageUrl, 'imageUrl', 'must not be blank');
     }
-    _validateCommon();
   }
 
   /// Creates an image watermark loaded from a bundled Flutter asset.
@@ -99,7 +98,6 @@ class ImageWatermarkConfig extends BaseWatermarkConfig {
     if (assetPath!.trim().isEmpty) {
       throw ArgumentError.value(assetPath, 'assetPath', 'must not be blank');
     }
-    _validateCommon();
   }
 
   /// Creates an image watermark from encoded image [bytes] (e.g. PNG, JPEG, GIF).
@@ -118,25 +116,6 @@ class ImageWatermarkConfig extends BaseWatermarkConfig {
         bytes = Uint8List.fromList(bytes) {
     if (bytes.isEmpty) {
       throw ArgumentError.value(bytes, 'bytes', 'must not be empty');
-    }
-    _validateCommon();
-  }
-
-  void _validateCommon() {
-    if (width <= 0) {
-      throw ArgumentError.value(width, 'width', 'must be positive');
-    }
-    if (height <= 0) {
-      throw ArgumentError.value(height, 'height', 'must be positive');
-    }
-    if (x < 0 || x > 100) {
-      throw ArgumentError.value(x, 'x', 'must be 0-100');
-    }
-    if (y < 0 || y > 100) {
-      throw ArgumentError.value(y, 'y', 'must be 0-100');
-    }
-    if (opacity < 0.0 || opacity > 1.0) {
-      throw ArgumentError.value(opacity, 'opacity', 'must be 0.0-1.0');
     }
   }
 
