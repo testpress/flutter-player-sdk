@@ -101,6 +101,9 @@ class ImageWatermarkConfig extends BaseWatermarkConfig {
   }
 
   /// Creates an image watermark from encoded image [bytes] (e.g. PNG, JPEG, GIF).
+  ///
+  /// Large images should be downscaled before passing them here, as the full
+  /// byte payload is sent across the platform channel on each `setWatermarks` call.
   ImageWatermarkConfig.bytes(
     Uint8List bytes, {
     this.width = 48,

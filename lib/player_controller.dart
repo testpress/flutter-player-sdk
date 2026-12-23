@@ -164,7 +164,8 @@ class TPStreamsPlayerController extends ValueNotifier<TPStreamsPlayerValue> impl
   ///   - `y`: Vertical position as 0–100 percent (default: 88).
   ///   - `opacity`: 0.0 (invisible) to 1.0 (fully opaque) (default: 1.0).
   ///   - `showWhenControlsVisible`: Keeps the watermark visible while player controls are shown (default: false).
-  ///   - `cornerRadius`: Corner radius in logical pixels / dp (default: 0.0).
+  ///   - `cornerRadius`: Corner radius in logical pixels (dp on Android, points
+  ///     on iOS; clamped to half the shorter displayed side, default: 0.0).
   ///   - `animation`: Optional playback-aware animation ([WatermarkAnimation]).
   Future<void> setWatermarks(List<BaseWatermarkConfig> configs) =>
       _nativeApi.setWatermarks(configs.map((c) => c.toPigeon()).toList());
