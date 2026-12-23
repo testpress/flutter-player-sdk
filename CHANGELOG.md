@@ -1,3 +1,10 @@
+## 3.0.2
+
+### Android
+
+- Upgraded `TPStreamsAndroidPlayer` to 1.3.2.
+  - Allowed video downloads from the player when notification permission is denied.
+
 ## 3.0.1
 
 ### Android
