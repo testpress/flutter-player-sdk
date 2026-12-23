@@ -15,9 +15,11 @@ import com.tpstreams.player.TPStreamsPlayerView
 import com.tpstreams.player.BaseWatermarkConfig as NativeBaseWatermarkConfig
 import com.tpstreams.player.TextWatermarkConfig as NativeTextWatermarkConfig
 import com.tpstreams.player.ImageWatermarkConfig as NativeImageWatermarkConfig
+import com.tpstreams.player.ImageWatermarkSource as NativeImageWatermarkSource
 import com.tpstreams.player.WatermarkAnimation as NativeWatermarkAnimation
 import com.tpstreams.player.WatermarkAnimationType as NativeWatermarkAnimationType
 import com.tpstreams.player.constants.PlaybackError
+import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.platform.PlatformView
 
@@ -26,7 +28,8 @@ class NativePlayerView(
     messenger: BinaryMessenger,
     val id: Int,
     val creationParams: Map<String, Any>?,
-    val activity: Activity
+    val activity: Activity,
+    private val flutterAssets: FlutterPlugin.FlutterAssets,
 ) : PlatformView, NativePlayerApi {
     private val playerRootView = createPlayerRootView()
     private val initializationListener = NativePlayerInitializationListener(messenger, messageChannelSuffix = id.toString())
@@ -336,15 +339,42 @@ class NativePlayerView(
             animation = animation?.toNative(),
         )
 
-    private fun FlutterImageWatermarkConfig.toNative(): NativeImageWatermarkConfig =
-        NativeImageWatermarkConfig(
-            imageUrl = imageUrl,
-            width = width.toInt(),
-            height = height.toInt(),
-            x = x.toInt(),
-            y = y.toInt(),
-            opacity = opacity.toFloat(),
-        )
+    private fun FlutterImageWatermarkConfig.toNative(): NativeImageWatermarkConfig {
+        val source = when {
+            assetPath != null -> {
+                val resolvedPath = flutterAssets.getAssetFilePathByName(assetPath)
+                NativeImageWatermarkSource.Asset(resolvedPath)
+            }
+            bytes != null -> NativeImageWatermarkSource.Bytes(bytes)
+            else -> null
+        }
+
+        return if (source != null) {
+            NativeImageWatermarkConfig(
+                source = source,
+                width = width.toInt(),
+                height = height.toInt(),
+                x = x.toInt(),
+                y = y.toInt(),
+                opacity = opacity.toFloat(),
+                showWhenControlsVisible = showWhenControlsVisible,
+                cornerRadius = cornerRadius.toFloat(),
+                animation = animation?.toNative(),
+            )
+        } else {
+            NativeImageWatermarkConfig(
+                imageUrl = imageUrl,
+                width = width.toInt(),
+                height = height.toInt(),
+                x = x.toInt(),
+                y = y.toInt(),
+                opacity = opacity.toFloat(),
+                showWhenControlsVisible = showWhenControlsVisible,
+                cornerRadius = cornerRadius.toFloat(),
+                animation = animation?.toNative(),
+            )
+        }
+    }
 
     private fun FlutterWatermarkAnimation.toNative(): NativeWatermarkAnimation =
         NativeWatermarkAnimation(

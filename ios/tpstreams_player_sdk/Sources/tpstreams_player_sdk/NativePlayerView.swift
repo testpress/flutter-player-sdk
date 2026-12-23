@@ -30,6 +30,7 @@ class NativePlayerView: NSObject, FlutterPlatformView, NativePlayerApi {
     private var observedItem: AVPlayerItem?
     private var isInitialized = false
     private let messenger: FlutterBinaryMessenger
+    private let registrar: FlutterPluginRegistrar
     private var pendingOfflineLicenseRenewal: ((String?, Double?) -> Void)?
     private var offlineLicenseRenewalTimeoutWorkItem: DispatchWorkItem?
     private var offlineLicenseDurationSeconds: Double = Double(NativePlayerView.defaultOfflineLicenseExpireDays) * NativePlayerView.secondsPerDay
@@ -38,9 +39,10 @@ class NativePlayerView: NSObject, FlutterPlatformView, NativePlayerApi {
         return playerViewController?.view ?? UIView()
     }
 
-    init(frame: CGRect, viewIdentifier viewId: Int64, arguments args: Any?, binaryMessenger messenger: FlutterBinaryMessenger) {
+    init(frame: CGRect, viewIdentifier viewId: Int64, arguments args: Any?, binaryMessenger messenger: FlutterBinaryMessenger, registrar: FlutterPluginRegistrar) {
         self.viewId = viewId
         self.messenger = messenger
+        self.registrar = registrar
         initializationListener = NativePlayerInitializationListener(binaryMessenger: messenger, messageChannelSuffix: "\(viewId)")
         playerListener = NativePlayerListener(binaryMessenger: messenger, messageChannelSuffix: "\(viewId)")
         
@@ -329,7 +331,7 @@ class NativePlayerView: NSObject, FlutterPlatformView, NativePlayerApi {
             throw PigeonError(code: "player-not-initialized", message: "Player not initialized", details: nil)
         }
 
-        configBuilder.setWatermarks(watermarks.compactMap { $0.toNative() })
+        configBuilder.setWatermarks(watermarks.compactMap { $0.toNative(registrar: registrar) })
         playerViewController.config = configBuilder.build()
     }
 
@@ -479,8 +481,8 @@ class NativePlayerApiWrapper: NativePlayerApi {
 
 // MARK: - Watermark Converters
 private extension FlutterBaseWatermarkConfig {
-    func toNative() -> BaseWatermarkConfig? {
-        text?.toNative() ?? image?.toNative()
+    func toNative(registrar: FlutterPluginRegistrar) -> BaseWatermarkConfig? {
+        text?.toNative() ?? image?.toNative(registrar: registrar)
     }
 }
 
@@ -499,14 +501,27 @@ private extension FlutterTextWatermarkConfig {
 }
 
 private extension FlutterImageWatermarkConfig {
-    func toNative() -> ImageWatermarkConfig {
-        ImageWatermarkConfig(
-            imageUrl: imageUrl,
+    func toNative(registrar: FlutterPluginRegistrar) -> ImageWatermarkConfig {
+        let source: ImageWatermarkSource
+        if let assetPath = assetPath {
+            let key = registrar.lookupKey(forAsset: assetPath)
+            source = .asset(key)
+        } else if let bytes = bytes {
+            source = .bytes(bytes.data)
+        } else {
+            source = .url(imageUrl)
+        }
+
+        return ImageWatermarkConfig(
+            source: source,
             width: Double(width),
             height: Double(height),
             x: x,
             y: y,
-            opacity: opacity
+            opacity: opacity,
+            showWhenControlsVisible: showWhenControlsVisible,
+            cornerRadius: cornerRadius,
+            animation: animation?.toNative()
         )
     }
 }

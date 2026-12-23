@@ -123,39 +123,59 @@ struct FlutterTextWatermarkConfig {
 /// Generated class from Pigeon that represents data sent in messages.
 struct FlutterImageWatermarkConfig {
   var imageUrl: String
+  var assetPath: String? = nil
+  var bytes: FlutterStandardTypedData? = nil
   var width: Int64
   var height: Int64
   var x: Int64
   var y: Int64
   var opacity: Double
+  var showWhenControlsVisible: Bool
+  var cornerRadius: Double
+  var animation: FlutterWatermarkAnimation? = nil
 
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
   static func fromList(_ pigeonVar_list: [Any?]) -> FlutterImageWatermarkConfig? {
     let imageUrl = pigeonVar_list[0] as! String
-    let width = pigeonVar_list[1] as! Int64
-    let height = pigeonVar_list[2] as! Int64
-    let x = pigeonVar_list[3] as! Int64
-    let y = pigeonVar_list[4] as! Int64
-    let opacity = pigeonVar_list[5] as! Double
+    let assetPath: String? = nilOrValue(pigeonVar_list[1])
+    let bytes: FlutterStandardTypedData? = nilOrValue(pigeonVar_list[2])
+    let width = pigeonVar_list[3] as! Int64
+    let height = pigeonVar_list[4] as! Int64
+    let x = pigeonVar_list[5] as! Int64
+    let y = pigeonVar_list[6] as! Int64
+    let opacity = pigeonVar_list[7] as! Double
+    let showWhenControlsVisible = pigeonVar_list[8] as! Bool
+    let cornerRadius = pigeonVar_list[9] as! Double
+    let animation: FlutterWatermarkAnimation? = nilOrValue(pigeonVar_list[10])
 
     return FlutterImageWatermarkConfig(
       imageUrl: imageUrl,
+      assetPath: assetPath,
+      bytes: bytes,
       width: width,
       height: height,
       x: x,
       y: y,
-      opacity: opacity
+      opacity: opacity,
+      showWhenControlsVisible: showWhenControlsVisible,
+      cornerRadius: cornerRadius,
+      animation: animation
     )
   }
   func toList() -> [Any?] {
     return [
       imageUrl,
+      assetPath,
+      bytes,
       width,
       height,
       x,
       y,
       opacity,
+      showWhenControlsVisible,
+      cornerRadius,
+      animation,
     ]
   }
 }

@@ -106,32 +106,47 @@ data class FlutterTextWatermarkConfig (
 /** Generated class from Pigeon that represents data sent in messages. */
 data class FlutterImageWatermarkConfig (
   val imageUrl: String,
+  val assetPath: String? = null,
+  val bytes: ByteArray? = null,
   val width: Long,
   val height: Long,
   val x: Long,
   val y: Long,
-  val opacity: Double
+  val opacity: Double,
+  val showWhenControlsVisible: Boolean,
+  val cornerRadius: Double,
+  val animation: FlutterWatermarkAnimation? = null
 )
  {
   companion object {
     fun fromList(pigeonVar_list: List<Any?>): FlutterImageWatermarkConfig {
       val imageUrl = pigeonVar_list[0] as String
-      val width = pigeonVar_list[1] as Long
-      val height = pigeonVar_list[2] as Long
-      val x = pigeonVar_list[3] as Long
-      val y = pigeonVar_list[4] as Long
-      val opacity = pigeonVar_list[5] as Double
-      return FlutterImageWatermarkConfig(imageUrl, width, height, x, y, opacity)
+      val assetPath = pigeonVar_list[1] as String?
+      val bytes = pigeonVar_list[2] as ByteArray?
+      val width = pigeonVar_list[3] as Long
+      val height = pigeonVar_list[4] as Long
+      val x = pigeonVar_list[5] as Long
+      val y = pigeonVar_list[6] as Long
+      val opacity = pigeonVar_list[7] as Double
+      val showWhenControlsVisible = pigeonVar_list[8] as Boolean
+      val cornerRadius = pigeonVar_list[9] as Double
+      val animation = pigeonVar_list[10] as FlutterWatermarkAnimation?
+      return FlutterImageWatermarkConfig(imageUrl, assetPath, bytes, width, height, x, y, opacity, showWhenControlsVisible, cornerRadius, animation)
     }
   }
   fun toList(): List<Any?> {
     return listOf(
       imageUrl,
+      assetPath,
+      bytes,
       width,
       height,
       x,
       y,
       opacity,
+      showWhenControlsVisible,
+      cornerRadius,
+      animation,
     )
   }
 }
